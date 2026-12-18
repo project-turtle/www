@@ -1,0 +1,354 @@
+/*
+ * Flat, libadwaita-style design, using the colors from extensions.turtleos.org
+ * (warm stone neutrals, #397b44 green in light mode, #b6d53c lime in dark mode).
+ * Follows the system light/dark preference, like GNOME apps do.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light (exthub :root) */
+  --window-bg: #fafaf9;
+  --view-bg: #ffffff;
+  --card-bg: #ffffff;
+  --headerbar-bg: #ffffff;
+  --fg: #0c0a09;
+  --dim-fg: #6b6560;
+  --border: #e7e5e4;
+  --shade: rgb(0 0 0 / 0.07);
+  --hover: rgb(0 0 0 / 0.05);
+  --button-bg: rgb(0 0 0 / 0.06);
+  --button-hover: rgb(0 0 0 / 0.1);
+  --code-bg: #f5f5f4;
+
+  --accent: #397b44;
+  --accent-bg: #397b44;
+  --accent-fg: #fafaf9;
+  --accent-hover: #316b3b;
+
+  --success: #397b44;
+  --warning: #9c6e03;
+  --error: #c7381f;
+  --warning-bg: rgb(229 165 10 / 0.16);
+
+  --card-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.03),
+    0 1px 3px 1px rgb(0 0 0 / 0.07),
+    0 2px 6px 2px rgb(0 0 0 / 0.03);
+
+  --font: "Adwaita Sans", "Inter Variable", "Inter", "Cantarell", system-ui, sans-serif;
+  --mono: "Adwaita Mono", "Source Code Pro", "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-button: 9px;
+  --radius-card: 12px;
+  --max: 1080px;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark (exthub .dark) */
+    --window-bg: #0c0a09;
+    --view-bg: #151210;
+    --card-bg: #1c1917;
+    --headerbar-bg: #1c1917;
+    --fg: #cfc6b8;
+    --dim-fg: #a8a29e;
+    --border: rgb(255 255 255 / 0.1);
+    --shade: rgb(0 0 0 / 0.36);
+    --hover: rgb(255 255 255 / 0.06);
+    --button-bg: rgb(255 255 255 / 0.08);
+    --button-hover: rgb(255 255 255 / 0.13);
+    --code-bg: #292524;
+
+    --accent: #b6d53c;
+    --accent-bg: #b6d53c;
+    --accent-fg: #1c1917;
+    --accent-hover: #c4df5c;
+
+    /* Adwaita dark success green, so it stays distinct from the amber warning dots
+       (the lime accent is too close to amber at dot size). */
+    --success: #78e9ab;
+    --warning: #f5c451;
+    --error: #ff7b63;
+    --warning-bg: rgb(245 196 81 / 0.12);
+
+    --card-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.09),
+      0 1px 3px 1px rgb(0 0 0 / 0.09),
+      0 2px 6px 2px rgb(0 0 0 / 0.04);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--window-bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+code,
+kbd {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 0.4em;
+  border-radius: 5px;
+  background: var(--button-bg);
+  box-shadow: inset 0 -1px 0 var(--shade);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 2px;
+  border-radius: var(--radius-button);
+}
+
+/* Layout */
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.section-head p {
+  margin-top: 10px;
+  color: var(--dim-fg);
+  font-size: 1.05rem;
+}
+
+/* Adwaita type scale (title-1 … title-4) */
+
+.title-1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.title-2 {
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.title-3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.title-4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.dim {
+  color: var(--dim-fg);
+}
+
+/* Buttons: flat fills, accent "suggested-action", optional pill shape */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--button-bg);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.button:hover {
+  background: var(--button-hover);
+  text-decoration: none;
+}
+
+.button.flat {
+  background: transparent;
+}
+
+.button.flat:hover {
+  background: var(--hover);
+}
+
+.button.suggested {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+.button.suggested:hover {
+  background: var(--accent-hover);
+}
+
+.button.pill {
+  min-height: 44px;
+  padding: 10px 32px;
+  border-radius: 999px;
+}
+
+.button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Cards and boxed lists */
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+.boxed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.boxed-list > li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 16px;
+}
+
+.boxed-list > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.row-title {
+  font-weight: 500;
+}
+
+.row-subtitle {
+  color: var(--dim-fg);
+  font-size: 0.9rem;
+}
+
+/* Banner (AdwBanner-like notice) */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  background: var(--warning-bg);
+  font-size: 0.95rem;
+}
+
+.banner svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--warning);
+}
+
+/* Tables (inside a .card) */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:last-child > * {
+  border-bottom: 0;
+}
+
+thead th {
+  font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

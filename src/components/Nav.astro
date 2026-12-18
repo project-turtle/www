@@ -1,0 +1,104 @@
+---
+import Icon from "./Icon.astro"
+import { links } from "../data/content"
+---
+
+<header class="headerbar">
+	<div class="container inner">
+		<a class="brand" href="/" aria-label="Turtle Shell home">
+			<img class="logo" src="/favicon.svg" alt="" width="20" height="20" />
+			<span>Turtle Shell</span>
+		</a>
+		<nav aria-label="Main">
+			<ul>
+				<li class="page-link">
+					<a class="button flat" href="/#features">Features</a>
+				</li>
+				<li class="page-link">
+					<a class="button flat" href="/#compare">Compare</a>
+				</li>
+				<li class="page-link">
+					<a class="button flat" href="/#install">Install</a>
+				</li>
+				<li>
+					<a class="button flat" href={links.extensions}>Extensions</a>
+				</li>
+				<li>
+					<a class="button" href={links.github}>
+						<Icon name="github" />
+						<span>GitHub</span>
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	/* AdwHeaderBar: solid surface, a single shade line below, no blur. */
+	.headerbar {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: var(--headerbar-bg);
+		box-shadow: 0 1px 0 var(--shade);
+	}
+
+	.inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		height: 52px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: var(--fg);
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.brand:hover {
+		text-decoration: none;
+	}
+
+	.logo {
+		width: 20px;
+		height: 20px;
+	}
+
+	ul {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.button {
+		min-height: 34px;
+		padding: 4px 12px;
+		font-weight: 600;
+		font-size: 0.92rem;
+	}
+
+	li:last-child {
+		margin-left: 6px;
+	}
+
+	@media (max-width: 720px) {
+		.page-link {
+			display: none;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.button span {
+			display: none;
+		}
+	}
+</style>

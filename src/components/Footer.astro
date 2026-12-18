@@ -1,0 +1,71 @@
+---
+import { links } from "../data/content"
+---
+
+<footer>
+	<div class="container inner">
+		<div class="about">
+			<!-- Astro drops a newline between text and a tag, so spaces are explicit. -->
+			<p>
+				Turtle Shell is a fork of{" "}
+				<a href="https://gitlab.gnome.org/GNOME/gnome-shell">GNOME Shell</a> and{" "}
+				<a href="https://gitlab.gnome.org/GNOME/gnome-control-center">GNOME Settings</a>{" "}
+				by the GNOME Project, licensed under{" "}
+				<a href={links.license}>GPL-2.0-or-later</a>. See the{" "}
+				<a href={links.credits}>full credits</a>.
+			</p>
+			<p>
+				Turtle Shell is mostly{" "}
+				<a href="https://en.wikipedia.org/wiki/Vibe_coding">vibe coded</a> using AI.
+			</p>
+		</div>
+		<nav aria-label="Footer">
+			<ul>
+				<li><a href={links.github}>GitHub</a></li>
+				<li><a href={links.extensions}>Extensions</a></li>
+				<li><a href={links.features}>All features</a></li>
+				<li><a href={links.building}>Build from source</a></li>
+			</ul>
+		</nav>
+	</div>
+</footer>
+
+<style>
+	footer {
+		padding-block: 40px;
+		border-top: 1px solid var(--border);
+		color: var(--dim-fg);
+		font-size: 0.9rem;
+	}
+
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 24px 48px;
+	}
+
+	.about {
+		display: grid;
+		gap: 8px;
+		max-width: 560px;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 20px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	ul a {
+		color: var(--dim-fg);
+		font-weight: 500;
+	}
+
+	ul a:hover {
+		color: var(--fg);
+	}
+</style>

@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro"
+import Nav from "../components/Nav.astro"
+import Footer from "../components/Footer.astro"
+import Icon from "../components/Icon.astro"
+---
+
+<Base title="Page not found · Turtle Shell" description="This page doesn't exist.">
+	<Nav />
+	<main class="container">
+		<Icon name="turtle" class="icon" />
+		<h1 class="title-1">Page not found</h1>
+		<p class="dim">This page is still on its way.</p>
+		<a class="button pill suggested" href="/">Back to Home</a>
+	</main>
+	<Footer />
+</Base>
+
+<style>
+	main {
+		display: grid;
+		justify-items: center;
+		gap: 16px;
+		padding-block: 120px;
+		text-align: center;
+	}
+
+	main :global(.icon) {
+		width: 96px;
+		height: auto;
+		margin-bottom: 12px;
+		color: var(--dim-fg);
+		opacity: 0.6;
+	}
+
+	.button {
+		margin-top: 12px;
+	}
+</style>
